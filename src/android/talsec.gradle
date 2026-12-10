@@ -17,7 +17,7 @@ apply plugin: 'app.talsec.plugin'
 
 android {
     talsec {
-        sdkVersion = "20.0.1"
+        sdkVersion = "20.1.0"
         platform = "Cordova"
     }
     sourceSets {
