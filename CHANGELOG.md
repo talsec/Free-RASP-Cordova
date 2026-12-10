@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The minimum supported iOS version is now 15.0 (previously 13.0)
 
+### Cordova
+
+#### Added
+
+- `decryptPackedData()` to decrypt data protected by an app-bound key (Android only). It takes and resolves with base64 encoded data and rejects with the new `packed-data-failure` error code
+
 ### Android
 
 #### Added

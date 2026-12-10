@@ -54,6 +54,21 @@ Learn more about freemium freeRASP features at [GitHub main repository](https://
 
 After the integration of freeRASP, make sure you visit the [freeMalwareDetection](https://github.com/talsec/freeMalwareDetection) repository to learn more about this feature!
 
+## :unlock: Packed data decryption (Android only)
+`decryptPackedData(data)` decrypts packed data protected by a key bound to your app. The key is held inside the SDK, so the method can be called before `talsec.start()`.
+
+```ts
+try {
+  const decrypted = await talsec.decryptPackedData(packedDataBase64);
+} catch (error) {
+  // TalsecError with code 'packed-data-failure'
+}
+```
+
+- The input and the result are base64 encoded strings.
+- The promise rejects with a `TalsecError` with the `packed-data-failure` code when the input is not valid base64, is not valid packed data, or the decryption or authentication fails. The message describes the reason.
+- On iOS the promise rejects with the `unsupported-platform` code.
+
 # :book: Discover the Official freeRASP Documentation
 
 Visit the [GitBook page](https://docs.talsec.app/freerasp?utm_source=github) for comprehensive and up-to-date guides, tutorials, and technical documentation specifically for freeRASP. It serves as your go-to resource, offering everything from basic instructions to advanced tips and tricks to help you get the most out of the project.
