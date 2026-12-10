@@ -44,8 +44,8 @@ internal object TalsecThreatHandler {
             ThreatDispatcher.dispatchThreat(ThreatEvent.ObfuscationIssues)
         }
 
-        override fun onMalware(suspiciousAppInfos: List<SuspiciousAppInfo>) {
-            ThreatDispatcher.dispatchMalware(suspiciousAppInfos.toMutableList())
+        override fun onMalware(suspiciousApps: List<SuspiciousAppInfo>) {
+            ThreatDispatcher.dispatchMalware(suspiciousApps.toMutableList())
         }
 
         override fun onScreenshot() {
