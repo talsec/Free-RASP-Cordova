@@ -22,5 +22,6 @@ export interface Talsec {
   stopOngoingCallDetection: () => Promise<void>;
   storeExternalId: (value: string) => Promise<void>;
   removeExternalId: () => Promise<void>;
+  decryptPackedData: (data: string) => Promise<string>;
   abortApp: () => void;
 }
