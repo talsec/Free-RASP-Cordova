@@ -8,7 +8,7 @@ const PROJECT_FILE = path.join(
   'project.pbxproj',
 );
 
-const TARGET_VERSION = '13.0'; // The required deployment target
+const TARGET_VERSION = '15.0'; // The required deployment target
 
 function updateDeploymentTarget(filePath) {
   if (!fs.existsSync(filePath)) {

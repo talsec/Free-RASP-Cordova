@@ -5,13 +5,51 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [10.2.0] - 2026-12-10
+
+- Android SDK version: 20.1.0
+- iOS SDK version: 9.0.3
+
+### Breaking
+
+- The minimum supported iOS version is now 15.0 (previously 13.0)
+
+### Cordova
+
+#### Added
+
+- `decryptPackedData()` to decrypt data protected by an app-bound key (Android only). It takes and resolves with base64 encoded data and rejects with the new `packed-data-failure` error code
 
 ### Android
 
+#### Added
+
+- Added `Talsec.decryptPackedData(data: ByteArray): PackedDataResult`
+
+#### Changed
+
+- `blockScreenControl` on Android 13 and lower now exposes the window as a single empty node
+- Renamed the `onMalware` parameter to `suspiciousApps`
+- Updated the list of revoked attestation keys (2026-12-01)
+- Updated `OpenSSL` dependency to `3.5.10`
+- Updated `curl` dependency to `8.23.0`
+
 #### Fixed
 
+- Fixed dialogs and modals shown above the activity when `blockScreenControl` and `blockScreenCapture` are enabled
+- Fixed content readability on Android 13 and lower
+- Fixed ANR on Android 14+ during screenshot detection
 - Fixed `getAppIcon` never returning a result and malware detections not reaching JavaScript after the app's activity was recreated
+
+### iOS
+
+#### Breaking
+
+- The minimum supported iOS version is now 15.0 (previously 13.0)
+
+#### Fixed
+
+- Fixed screen recording not being detected on iOS 17 and earlier when it was started before the app launched or while the app was in the background
 
 ## [10.1.0] - 2026-11-20
 

@@ -42,6 +42,11 @@
         {{ overlayWindowsBlocked ? 'Show' : 'Hide' }} Overlays
       </ion-button>
     </div>
+    <div *ngIf="platformId === 'android'" class="button-container">
+      <ion-button class="control-button" (click)="handleDecryptPackedData()">
+        Decrypt Packed Data
+      </ion-button>
+    </div>
     <ion-modal [isOpen]="isModalOpen" (didDismiss)="closeModal()">
       <ng-template>
         <ion-header>

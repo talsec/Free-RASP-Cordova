@@ -92,6 +92,20 @@ export class AppComponent implements OnInit {
     this.closeModal();
   }
 
+  async handleDecryptPackedData() {
+    try {
+      // Not a valid packed data blob, so the SDK is expected to reject it
+      const decrypted = await talsec.decryptPackedData('AAAA');
+      this.toastColor = 'success';
+      this.toastMessage = `Decrypted data: ${decrypted}`;
+    } catch (error: any) {
+      this.toastColor = 'warning';
+      this.toastMessage = `Packed data decryption failed (${error.code}): ${error.message}`;
+    }
+
+    this.showToast = true;
+  }
+
   async handleRemoveExternalId() {
     try {
       await talsec.removeExternalId();

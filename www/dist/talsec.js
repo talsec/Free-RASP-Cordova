@@ -26,6 +26,7 @@ __export(talsec_exports, {
   blockOverlayWindows: () => blockOverlayWindows,
   blockScreenCapture: () => blockScreenCapture,
   blockScreenControl: () => blockScreenControl,
+  decryptPackedData: () => decryptPackedData,
   getAppIcon: () => getAppIcon,
   isOverlayWindowsBlocked: () => isOverlayWindowsBlocked,
   isScreenCaptureBlocked: () => isScreenCaptureBlocked,
@@ -130,6 +131,9 @@ var startOngoingCallDetection = async () => {
 };
 var stopOngoingCallDetection = async () => {
   await (rejectOnIos("Ongoing call detection") ?? execNative("talsec-failure", "stopOngoingCallDetection"));
+};
+var decryptPackedData = (data) => {
+  return rejectOnIos("Packed data decryption") ?? execNative("packed-data-failure", "decryptPackedData", [data]);
 };
 var abortApp = () => {
   onInvalidCallback();
@@ -521,6 +525,7 @@ var start = async (config, eventListenerConfig, raspExecutionStateActions) => {
   blockOverlayWindows,
   blockScreenCapture,
   blockScreenControl,
+  decryptPackedData,
   getAppIcon,
   isOverlayWindowsBlocked,
   isScreenCaptureBlocked,

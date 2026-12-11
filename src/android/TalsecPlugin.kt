@@ -6,7 +6,9 @@ import android.content.Context
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.util.Base64
 import android.util.Log
+import app.talsec.rasp.security.api.PackedDataResult
 import app.talsec.rasp.security.api.SuspiciousAppInfo
 import app.talsec.rasp.security.api.Talsec
 import app.talsec.rasp.security.api.TalsecConfig
@@ -63,6 +65,7 @@ class TalsecPlugin : CordovaPlugin() {
             "stopOngoingCallDetection" -> stopOngoingCallDetection(callbackContext)
             "storeExternalId" -> storeExternalId(callbackContext, args)
             "removeExternalId" -> removeExternalId(callbackContext)
+            "decryptPackedData" -> decryptPackedData(callbackContext, args)
             "registerListener" -> registerListener(callbackContext)
             "registerRaspExecutionStateListener" -> registerRaspExecutionStateListener(
                 callbackContext
@@ -331,6 +334,40 @@ class TalsecPlugin : CordovaPlugin() {
             callbackContext?.error("Error during storeExternalId operation in freeRASP Native Plugin")
             false
         }
+    }
+
+    /**
+     * Decrypts packed data protected by a key bound to the app. Takes the data base64 encoded and
+     * resolves with the decrypted data base64 encoded. Does not require [Talsec.start].
+     */
+    private fun decryptPackedData(callbackContext: CallbackContext?, args: JSONArray?): Boolean {
+        val encoded = try {
+            args?.getString(0) ?: run {
+                callbackContext?.error("Missing packed data parameter in freeRASP Native Plugin")
+                return false
+            }
+        } catch (e: JSONException) {
+            callbackContext?.error("Invalid argument: Expected a base64 encoded string")
+            return false
+        }
+        val data = try {
+            Base64.decode(encoded, Base64.DEFAULT)
+        } catch (e: IllegalArgumentException) {
+            callbackContext?.error("Invalid argument: Packed data is not valid base64")
+            return false
+        }
+        cordova.threadPool.execute {
+            try {
+                when (val result = Talsec.decryptPackedData(data)) {
+                    is PackedDataResult.Success ->
+                        callbackContext?.success(Base64.encodeToString(result.data, Base64.NO_WRAP))
+                    is PackedDataResult.Error -> callbackContext?.error(result.errorMsg)
+                }
+            } catch (e: Exception) {
+                callbackContext?.error("Failed to decrypt packed data: ${e.message}")
+            }
+        }
+        return true
     }
 
     private fun removeExternalId(callbackContext: CallbackContext?): Boolean {

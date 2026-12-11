@@ -41,6 +41,17 @@ export declare const startOngoingCallDetection: () => Promise<void>;
  */
 export declare const stopOngoingCallDetection: () => Promise<void>;
 /**
+ * Android only. Decrypts packed data protected by a key bound to the app. The
+ * key is held inside the SDK, so the method can be called before `start()`.
+ *
+ * @param data base64 encoded packed data
+ * @returns base64 encoded decrypted data
+ * @throws TalsecError with the `packed-data-failure` code when the input is not
+ * valid base64, is not valid packed data or fails the decryption or
+ * authentication
+ */
+export declare const decryptPackedData: (data: string) => Promise<string>;
+/**
  * Terminates the app, e.g. as a reaction to a detected threat.
  */
 export declare const abortApp: () => void;
